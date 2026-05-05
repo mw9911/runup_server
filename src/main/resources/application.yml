@@ -1,0 +1,57 @@
+#spring:
+#  datasource:
+#    # ? localhost ?? AWS RDS ????? ??? ????.
+#    url: jdbc:mysql://runup-db.c98w2qi60jpz.ap-northeast-2.rds.amazonaws.com:3306/runup_db?useSSL=false&allowPublicKeyRetrieval=true
+#    username: admin # RDS ???
+#    password: root1234! # RDS ????
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#jpa:
+#  hibernate:
+#    # update: 서버가 켜질 때 Entity 코드를 읽고 자동으로 DB 테이블을 생성/수정해 줍니다!
+#    ddl-auto: update
+#  show-sql: true        # 콘솔 창에 실행되는 SQL 쿼리문을 보여줍니다.
+#  properties:
+#    hibernate:
+#      format_sql: true  # SQL 쿼리문을 예쁘게 줄바꿈해서 보여줍니다.
+#
+## 서버 포트 설정 (안드로이드 Retrofit에 적어둔 8080 포트)
+#server:
+#  port: 8080
+spring:
+  datasource:
+    # 🌟 MySQL 주소: localhost 대신 127.0.0.1이 더 확실합니다.
+    url: jdbc:mysql://127.0.0.1:3306/runup_db?serverTimezone=Asia/Seoul&useSSL=false&allowPublicKeyRetrieval=true
+    username: root # 팀장님 MySQL 유저명
+    password: 1234 # 팀장님 MySQL 비밀번호
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      # 🌟 아까 테이블 없다고 했으니 처음엔 'update'로 설정해서 자동으로 만들게 합니다.
+      ddl-auto: update
+    show-sql: true # 실행되는 쿼리를 콘솔에 보여줍니다.
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+file:
+  upload-dir: /home/ubuntu/runup_uploads/
+
+cloud:
+  aws:
+    s3:
+      bucket: 팀장님의_S3_버킷_이름_입력 # 예: runup-image-bucket
+    credentials:
+      access-key: 팀장님의_AWS_IAM_ACCESS_KEY
+      secret-key: 팀장님의_AWS_IAM_SECRET_KEY
+    region:
+      static: ap-northeast-2 # 서울 리전
+    stack:
+      auto: false
